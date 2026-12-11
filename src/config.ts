@@ -3,7 +3,12 @@ export const SITE = {
   title: 'Mathieu Besson',
   author: 'Mathieu Besson',
   description: 'Data, machine learning and applied mathematics: notes, essays and projects.',
-  intro: "Data & AI Engineering Manager with twelve years building data platforms and shipping data and AI products. At Chanel, I lead a team of data, analytics and ML engineers, focused on turning data into products the business can trust. My background in applied mathematics and research still shapes how I frame problems. I write here about data products, how organisations decide what is worth building, and applied mathematics.",
+  // Un élément par paragraphe.
+  intro: [
+    'Data & AI Engineering Manager with twelve years of experience building data platforms and shipping data and AI products in production.',
+    'I am a builder who leads teams of data, analytics and ML engineers to turn data into products the business can trust, drawing on my background in applied mathematics and research to frame problems.',
+    'I write here about data and AI products, how organisations decide what is worth building, and AI alignment.',
+  ],
   links: [
     { label: 'GitHub', href: 'https://github.com/Bougnacodski' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
