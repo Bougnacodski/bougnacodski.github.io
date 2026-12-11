@@ -162,6 +162,7 @@ export const CV = {
       authors: 'C. Tanguy, M. Besson, R. Krishnaswamy, A. Grall',
       venue: 'Proceedings of the 25th European Safety and Reliability Conference (ESREL 2015), Zürich, Switzerland, pp. 1–6',
       date: '2015-09',
+      url: 'https://utt.hal.science/hal-02625971v1',
       abstract: [
         "An ever-increasing number of the Cloud's file backup services are now available for corporate and private users. Providers of such solutions advertise availability, safety, security, lifetime duration and of course reliability. In order to increase data availability, specific redundancy procedures are implemented in erasure coded systems, where each set of K blocks is first encoded in n blocks (n > K), called codeword. User data can be rebuilt as long as less than d = n − K + 1 blocks are lost. These n data fragments are then stored on different disks — a large data center may have thousands of disks — using placement policy that typically includes a random procedure characterized by a few parameters.",
         'In this work, we focus on storage issues only. We address the influence of the codeword placement in an heterogeneous system of hard drives on the availability of a given file, and on the total number of files lost per year, which are important for both users and data center designers.',
