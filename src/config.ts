@@ -3,6 +3,8 @@ export const SITE = {
   title: 'Mathieu Besson',
   author: 'Mathieu Besson',
   description: 'Data, machine learning and applied mathematics: notes, essays and projects.',
+  // Photo de l'accueil, dans public/.
+  photo: '/images/portrait.jpg',
   // Un élément par paragraphe.
   intro: [
     'Data & AI Engineering Manager with twelve years of experience building data platforms and shipping data and AI products in production.',

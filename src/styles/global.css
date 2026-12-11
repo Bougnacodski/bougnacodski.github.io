@@ -101,6 +101,15 @@ main { padding-top: 3.5rem; }
 .hero .intro { margin-bottom: 1.6rem; }
 .hero .intro p { margin: 0 0 .8rem; }
 .hero .intro p:last-child { margin-bottom: 0; }
+/* Photo à gauche de la présentation, à la même hauteur qu'elle */
+.hero-body { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; align-items: stretch; margin-bottom: 1.6rem; }
+.hero-body .intro { margin-bottom: 0; }
+.hero-photo { position: relative; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
+@media (max-width: 720px) {
+  .hero-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-photo { order: -1; width: 9rem; aspect-ratio: 4 / 5; }
+}
 .section-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin: 3rem 0 .5rem; }
 .section-head h2 { font-size: 1.5rem; margin: 0; }
 .section-head a { font-size: .9rem; color: var(--muted); text-decoration: none; }

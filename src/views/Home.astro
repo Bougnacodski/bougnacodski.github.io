@@ -14,7 +14,12 @@ const links = SITE.links;
   <div class="container">
     <section class="hero">
       <h1>{t('home.hello')}</h1>
-      <div class="intro">{SITE.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="hero-body">
+        <div class="hero-photo">
+          <img src={url(SITE.photo)} alt={SITE.author} width="720" height="900" decoding="async" />
+        </div>
+        <div class="intro">{SITE.intro.map((p) => <p>{p}</p>)}</div>
+      </div>
       <div class="links">
         {links.map((l) => <a href={url(l.href)} rel="me">{l.label} →</a>)}
       </div>
