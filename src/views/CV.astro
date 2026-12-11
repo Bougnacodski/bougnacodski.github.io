@@ -35,6 +35,11 @@ const logoSrc = (id?: string) => {
 // Initiale affichée sans logo : on ignore « Groupe ».
 const initial = (company: string) => company.replace(/^Groupe\s+/i, '').charAt(0).toUpperCase();
 const github = SITE.links.find((l) => l.label === 'GitHub');
+const tabs = [
+  { id: 'experience', label: t('cv.experience') },
+  { id: 'education', label: t('cv.education') },
+  { id: 'publications', label: t('cv.publications') },
+];
 ---
 <Base title={t('cv.title')} description={t('cv.description')}>
   <div class="container narrow cv">
@@ -61,43 +66,126 @@ const github = SITE.links.find((l) => l.label === 'GitHub');
       </p>
     </section>
 
-    <section class="cv-section">
-      <h2>{t('cv.experience')}</h2>
-      <ol class="timeline">
-        {CV.experience.map((job) => {
-          const src = logoSrc(job.logo);
-          return (
-          <li class="job">
-            <div class={`job-logo${src ? '' : ' monogram'}`} aria-hidden="true">
-              {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : initial(job.company)}
-            </div>
-            <div class="job-body">
-            <div class="job-head">
-              <h3>{job.role}</h3>
-              <p class="job-company">
-                {job.company}
-                <span class="muted"> · {job.contract}</span>
-              </p>
-              <p class="job-meta muted">
-                <time datetime={job.start}>{fmtMonth(job.start)}</time>
-                {' – '}
-                {job.end ? <time datetime={job.end}>{fmtMonth(job.end)}</time> : t('cv.present')}
-                {' · '}{duration(job.start, job.end)}
-                {job.location && <> · {job.location}</>}
-              </p>
-            </div>
-            <p class="job-summary">{job.summary}</p>
-            <ul class="job-highlights">
-              {job.highlights.map((h) => <li>{h}</li>)}
-            </ul>
-            </div>
-          </li>
-          );
-        })}
-      </ol>
+    <section class="cv-section cv-tabs">
+      <div class="tablist" role="tablist" aria-label={t('cv.sections')}>
+        {tabs.map((tab, i) => (
+          <button type="button" role="tab" id={`tab-${tab.id}`} aria-controls={`panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience">
+        <h2 class="print-only">{t('cv.experience')}</h2>
+        <ol class="timeline">
+          {CV.experience.map((job) => {
+            const src = logoSrc(job.logo);
+            return (
+            <li class="job">
+              <div class={`job-logo${src ? '' : ' monogram'}`} aria-hidden="true">
+                {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : initial(job.company)}
+              </div>
+              <div class="job-body">
+              <div class="job-head">
+                <h3>{job.role}</h3>
+                <p class="job-company">
+                  {job.company}
+                  <span class="muted"> · {job.contract}</span>
+                </p>
+                <p class="job-meta muted">
+                  <time datetime={job.start}>{fmtMonth(job.start)}</time>
+                  {' – '}
+                  {job.end ? <time datetime={job.end}>{fmtMonth(job.end)}</time> : t('cv.present')}
+                  {' · '}{duration(job.start, job.end)}
+                  {job.location && <> · {job.location}</>}
+                </p>
+              </div>
+              <p class="job-summary">{job.summary}</p>
+              <ul class="job-highlights">
+                {job.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+              </div>
+            </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-education" aria-labelledby="tab-education">
+        <h2 class="print-only">{t('cv.education')}</h2>
+        <ol class="timeline">
+          {CV.education.map((ed) => {
+            const src = logoSrc(ed.logo);
+            return (
+            <li class="job">
+              <div class={`job-logo${src ? '' : ' monogram'}`} aria-hidden="true">
+                {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : initial(ed.school)}
+              </div>
+              <div class="job-body">
+                <div class="job-head">
+                  <h3>{ed.degree}</h3>
+                  <p class="job-company">{ed.school}</p>
+                  <p class="job-meta muted">
+                    <time datetime={ed.start}>{parse(ed.start).y}</time>{' – '}<time datetime={ed.end}>{parse(ed.end).y}</time>
+                    {ed.location && <> · {ed.location}</>}
+                  </p>
+                </div>
+              </div>
+            </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-publications" aria-labelledby="tab-publications">
+        <h2 class="print-only">{t('cv.publications')}</h2>
+        <ol class="publications">
+          {CV.publications.map((pub) => (
+            <li class="publication">
+              <h3>{pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}</h3>
+              <p class="pub-authors" set:html={pub.authors.replace('M. Besson', '<strong>M. Besson</strong>')} />
+              <p class="job-meta muted">{pub.venue} · <time datetime={pub.date}>{fmtMonth(pub.date)}</time></p>
+              <details class="pub-abstract">
+                <summary>{t('cv.abstract')}</summary>
+                {pub.abstract.map((p) => <p>{p}</p>)}
+              </details>
+              {pub.url && <p class="pub-link print-hide"><a href={pub.url}>{t('cv.read')}</a></p>}
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   </div>
 </Base>
+
+<script>
+  // Onglets du CV : un seul panneau visible à la fois, l'adresse (#education…) garde l'onglet ouvert.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.cv-tabs [role="tab"]')];
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+    if (focus) tab.focus();
+  };
+  const fromHash = () => tabs.find((t) => `#${t.id.replace('tab-', '')}` === location.hash) ?? tabs[0];
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      select(tab);
+      history.replaceState(null, '', i === 0 ? location.pathname : `#${tab.id.replace('tab-', '')}`);
+    });
+    tab.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) tabs[(i + d + tabs.length) % tabs.length].click(), tabs[(i + d + tabs.length) % tabs.length].focus();
+    });
+  });
+  select(fromHash());
+  // À l'impression, tous les panneaux s'affichent.
+  addEventListener('beforeprint', () => tabs.forEach((t) => (document.getElementById(t.getAttribute('aria-controls')!)!.hidden = false)));
+  addEventListener('afterprint', () => select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') ?? tabs[0]));
+</script>
 
 <style>
   .cv-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
@@ -112,6 +200,24 @@ const github = SITE.links.find((l) => l.label === 'GitHub');
   .cv-about { font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; }
   .cv-about p { margin: 0 0 .8em; }
   .cv-skills { font-size: .95rem; margin: 1.2rem 0 0; }
+
+  .tablist { display: flex; gap: 1.6rem; border-bottom: 1px solid var(--line); margin: 0 0 1.8rem; }
+  .tablist [role="tab"] { font: inherit; font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0 0 .6rem; cursor: pointer; transition: color .15s, border-color .15s; }
+  .tablist [role="tab"]:hover { color: var(--text); }
+  .tablist [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .tablist [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  .publications { list-style: none; padding: 0; margin: 0; }
+  .publication { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .publication:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .publication h3 { font-size: 1.3rem; margin: 0; line-height: 1.3; }
+  .publication h3 a { color: inherit; }
+  .pub-authors { margin: .4rem 0 0; font-size: .95rem; }
+  .pub-abstract { margin-top: .8rem; font-size: .97rem; }
+  .pub-abstract summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  .pub-abstract summary:hover { color: var(--text); }
+  .pub-abstract p { margin: .7rem 0 0; }
+  .pub-link { margin: .8rem 0 0; font-size: .9rem; }
 
   .timeline { list-style: none; padding: 0; margin: 0; }
   .job { --logo: 46px; position: relative; display: grid; grid-template-columns: var(--logo) minmax(0, 1fr); column-gap: 1.2rem; padding-bottom: 2.4rem; }
@@ -134,6 +240,13 @@ const github = SITE.links.find((l) => l.label === 'GitHub');
   @media print {
     .cv { max-width: none; padding: 0; }
     .cv-print { display: none; }
+    .tablist, .print-hide { display: none; }
+    .tabpanel { display: block !important; }
+    .tabpanel + .tabpanel { margin-top: 1.3rem; }
+    .tabpanel > h2.print-only { font-size: .78rem; font-family: var(--sans); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin: 0 0 .9rem; break-after: avoid; }
+    .pub-abstract summary { display: none; }
+    .publication { padding-bottom: .8rem; margin-bottom: .8rem; break-inside: avoid; }
+    .publication h3 { font-size: 1.05rem; }
     .print-only { display: block; margin: .3rem 0 0; font-size: .85rem; }
     .cv-header .page-title { font-size: 1.9rem; }
     .cv-headline { font-size: 1.05rem; }

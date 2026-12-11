@@ -16,6 +16,25 @@ export interface Experience {
   highlights: string[];
 }
 
+export interface Education {
+  degree: string;
+  school: string;
+  logo?: string;
+  start: string;
+  end: string;
+  location?: string;
+}
+
+export interface Publication {
+  title: string;
+  authors: string;
+  venue: string;
+  date: string; // AAAA-MM
+  url?: string;
+  // Un élément par paragraphe.
+  abstract: string[];
+}
+
 export const CV = {
   headline: 'Data & AI Engineering Manager',
 
@@ -119,4 +138,46 @@ export const CV = {
       ],
     },
   ] as Experience[],
+
+  education: [
+    {
+      degree: "Master's degree (research), Applied Mathematics",
+      school: 'Université Blaise Pascal',
+      start: '2013-09',
+      end: '2014-09',
+      location: 'Clermont-Ferrand, France',
+    },
+    {
+      degree: 'Engineering degree, Mathematical Engineering and Modelling',
+      school: 'Polytech Clermont-Ferrand',
+      start: '2011-09',
+      end: '2014-09',
+      location: 'Clermont-Ferrand, France',
+    },
+  ] as Education[],
+
+  publications: [
+    {
+      title: 'On data unavailability and file loss in coded data storage systems for the Cloud',
+      authors: 'C. Tanguy, M. Besson, R. Krishnaswamy, A. Grall',
+      venue: 'Proceedings of the 25th European Safety and Reliability Conference (ESREL 2015), Zürich, Switzerland, pp. 1–6',
+      date: '2015-09',
+      abstract: [
+        "An ever-increasing number of the Cloud's file backup services are now available for corporate and private users. Providers of such solutions advertise availability, safety, security, lifetime duration and of course reliability. In order to increase data availability, specific redundancy procedures are implemented in erasure coded systems, where each set of K blocks is first encoded in n blocks (n > K), called codeword. User data can be rebuilt as long as less than d = n − K + 1 blocks are lost. These n data fragments are then stored on different disks — a large data center may have thousands of disks — using placement policy that typically includes a random procedure characterized by a few parameters.",
+        'In this work, we focus on storage issues only. We address the influence of the codeword placement in an heterogeneous system of hard drives on the availability of a given file, and on the total number of files lost per year, which are important for both users and data center designers.',
+        'We first show that this problem is a new generalization of the well-known k-out-of-n configuration, and provide general expressions of the aforementioned parameters, which reduce to very simple formulas for particular cases. When the disks are not identical — allowing some uncertainty about their unavailability — we provide the expected value and the variance of the exact formulas that allow fast and accurate approximations of the results; these approximations have been confirmed by numerical simulations.',
+      ],
+    },
+    {
+      title: 'On the average file unavailability for specific storage disk arrangements in Cloud systems',
+      authors: 'M. Besson, C. Tanguy, A. Grall',
+      venue: 'Journal of Polish Safety and Reliability Association',
+      date: '2015-06',
+      url: 'https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-1cfe5ddf-e026-4d2e-90e6-1a5c5141168b/c/JPSRA_1_2015_Besson.pdf',
+      abstract: [
+        "Cloud computing is a growing field since data storage is becoming ever more decentralized. Providers of Cloud solutions want to insure the safety and availability of their customers' data. In order to increase these performance indices, several storage policies have been implemented: replication, erasure codes, etc. A few of them rely on randomized procedures.",
+        'In this paper, we focus on the influence of a specific storage policy on the availability of a given file. Taking only disk failures into account, we provide a general formula for the average file unavailability, which is a generalization of the well-known k-out-of-n problem, to which it reduces when disks are identical. We then calculate it for several configurations when disks have different reliabilities, and show that the disk arrangement has a major impact on the result. We also provide an approximation which could be helpful for more complex arrangements.',
+      ],
+    },
+  ] as Publication[],
 };
