@@ -143,6 +143,7 @@ export const CV = {
     {
       degree: "Master's degree (research), Applied Mathematics",
       school: 'Université Blaise Pascal',
+      logo: 'ubp',
       start: '2013-09',
       end: '2014-09',
       location: 'Clermont-Ferrand, France',
@@ -150,6 +151,7 @@ export const CV = {
     {
       degree: 'Engineering degree, Mathematical Engineering and Modelling',
       school: 'Polytech Clermont-Ferrand',
+      logo: 'polytech',
       start: '2011-09',
       end: '2014-09',
       location: 'Clermont-Ferrand, France',
