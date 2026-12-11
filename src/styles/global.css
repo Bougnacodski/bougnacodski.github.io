@@ -133,6 +133,14 @@ main { padding-top: 3.5rem; }
 .card h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
 .card p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; flex: 1; }
 .card .card-links { display: flex; gap: 1rem; font-size: .9rem; }
+/* Carte entièrement cliquable quand le projet a une page (`url`) ; les autres liens restent cliquables */
+.card-clickable { position: relative; }
+.card-clickable:hover { transform: translateY(-2px); }
+.card-main { color: inherit; text-decoration: none; }
+.card-main::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.card-main:focus-visible { outline: none; }
+.card-clickable:has(.card-main:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-clickable .card-links a { position: relative; z-index: 1; }
 
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
 .tag { font-size: .78rem; padding: .15rem .6rem; border-radius: 999px; background: var(--surface); color: var(--muted); text-decoration: none; }
