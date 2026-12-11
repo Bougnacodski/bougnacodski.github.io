@@ -7,7 +7,7 @@ export const SITE = {
   photo: '/images/portrait.jpg',
   // Un élément par paragraphe.
   intro: [
-    'Data & AI Engineering Manager with twelve years of experience building data platforms and shipping data and AI products in production.',
+    'Data & AI Engineering Manager with twelve years of experience building and shipping platforms, data and AI products in production.',
     'I am a builder who leads teams of data, analytics and ML engineers to turn data into products the business can trust, drawing on my background in applied mathematics and research to frame problems.',
     'I write here about data and AI products, how organisations decide what is worth building, and AI alignment.',
   ],
