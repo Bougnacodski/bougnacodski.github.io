@@ -13,7 +13,7 @@ export const SITE = {
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/Bougnacodski' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mathieu-besson-engineering-manager/' },
     { label: 'RSS', href: '/rss.xml' },
   ],
 };
