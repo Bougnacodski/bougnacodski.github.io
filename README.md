@@ -18,13 +18,13 @@ Site statique construit avec [Astro](https://astro.build), publié sur GitHub Pa
 
 Si tu choisis un autre nom de dépôt, adapte `site` (et `base`) dans `astro.config.mjs`, et les liens dans `src/config.ts`.
 
-## Deux langues
+## Langue
 
-Le site est bilingue : le français est à la racine (`/blog/…`), l'anglais sous `/en/` (`/en/blog/…`). Le sélecteur FR / EN de l'en-tête mène à la même page dans l'autre langue quand elle existe, sinon à l'accueil de l'autre langue. Chaque langue a son propre flux RSS : `/rss.xml` et `/en/rss.xml`.
+Le site est entièrement en anglais. Les anciennes adresses de la version bilingue (`/en/…`, `/projets/`, `/a-propos/`, `/blog/bienvenue/`) redirigent vers les pages anglaises (voir `redirects` dans `astro.config.mjs`).
 
 ## Écrire un article
 
-Crée un fichier dans `src/content/blog/fr/` (ou `src/content/blog/en/` pour un article en anglais), par exemple `mon-article.md` :
+Crée un fichier dans `src/content/blog/`, par exemple `my-post.md` :
 
 ```markdown
 ---
@@ -40,9 +40,7 @@ Le texte en Markdown…
 
 Puis `git add`, `git commit`, `git push` : le site se met à jour tout seul.
 
-- Le nom du fichier devient l'adresse : `/blog/mon-article/` ou `/en/blog/my-post/`.
-- Un article peut n'exister que dans une seule langue.
-- **Traduire un article** : crée la version anglaise dans `src/content/blog/en/` et donne aux deux fichiers le même `translationKey` dans l'en-tête (par exemple `translationKey: mon-article`). Les deux versions sont alors reliées : lien « Lire en anglais / Lire en français » et sélecteur de langue. Si les deux fichiers portent le même nom, la clé est facultative.
+- Le nom du fichier devient l'adresse : `/blog/my-post/`.
 - `draft: true` garde l'article hors ligne (il reste visible en local).
 - Formules : `$...$` dans le texte, `$$...$$` centrées (rendu par KaTeX).
 - Images : place-les dans `public/images/` et écris `![légende](/images/photo.jpg)`.
@@ -64,7 +62,7 @@ Mise en route (une seule fois) :
 
 ## CV
 
-La page CV (`/cv/` et `/en/cv/`) est générée à partir de `src/data/cv.ts`. Pour ajouter un poste, copie un bloc de la liste `experience` et place-le en tête de liste. Les dates s'écrivent au format `AAAA-MM`. Laisse `end` absent pour le poste actuel. Les durées se calculent toutes seules.
+La page CV (`/cv/`) est générée à partir de `src/data/cv.ts`. Pour ajouter un poste, copie un bloc de la liste `experience` et place-le en tête de liste. Les dates s'écrivent au format `AAAA-MM`. Laisse `end` absent pour le poste actuel. Les durées se calculent toutes seules.
 
 **Logos des entreprises** : dépose chaque logo dans `public/logos/`, sous le nom indiqué par le champ `logo` du poste dans `src/data/cv.ts` : `chanel`, `clarins`, `believe`, `micropole`, `infotel`, `orange`. Formats acceptés : `.svg` (idéal), `.png`, `.webp` ou `.jpg`. Exemple : `public/logos/chanel.svg`. Les logos s'affichent sur un fond blanc arrondi, lisible en mode sombre comme à l'impression. Un fichier carré ou presque, sur fond transparent, donne le meilleur rendu. Sans fichier, une pastille avec l'initiale de l'entreprise s'affiche à la place.
 
@@ -72,17 +70,17 @@ Le bouton « Télécharger en PDF » ouvre la fenêtre d'impression du navigateu
 
 ## Ajouter un projet
 
-Un fichier par projet et par langue, dans `src/content/projets/fr/` et `src/content/projets/en/` (voir les exemples), avec `title`, `description`, `repo` et/ou `url`, `stack` et `order` pour l'ordre d'affichage.
+Un fichier par projet, dans `src/content/projects/` (voir les exemples), avec `title`, `description`, `repo` et/ou `url`, `stack` et `order` pour l'ordre d'affichage.
 
 ## Modifier le site
 
 | Quoi | Où |
 | --- | --- |
-| Nom, présentation (FR et EN), liens | `src/config.ts` |
-| Libellés de l'interface (menus, boutons…) | `src/i18n.ts` |
-| CV (profil, expériences, en FR et EN) | `src/data/cv.ts` |
-| Page « À propos » | `src/pages/a-propos.md` et `src/pages/en/about.md` |
-| Mise en page des pages | `src/views/` (partagées entre les deux langues) |
+| Nom, présentation, liens | `src/config.ts` |
+| Libellés de l'interface (menus, boutons…) | `src/strings.ts` |
+| CV (profil, expériences) | `src/data/cv.ts` |
+| Page « À propos » | `src/pages/about.md` |
+| Mise en page des pages | `src/views/` |
 | Couleurs, polices, mise en page | `src/styles/global.css` (variables en haut du fichier) |
 | Adresse du site | `astro.config.mjs` |
 

@@ -1,18 +1,17 @@
 ---
 // Fil de commentaires giscus, en bas de chaque article.
-// Les versions française et anglaise d'un même article partagent le même fil (clé `term`).
 import { COMMENTS } from '../config';
-import { t, type Lang } from '../i18n';
+import { t } from '../strings';
 
-interface Props { lang: Lang; term: string }
-const { lang, term } = Astro.props;
+interface Props { term: string }
+const { term } = Astro.props;
 const enabled = Boolean(COMMENTS.repoId && COMMENTS.categoryId);
 ---
 {enabled && (
   <>
-  <section class="comments" aria-label={t(lang, 'comments.title')}>
-    <h2>{t(lang, 'comments.title')}</h2>
-    <p class="muted comments-note">{t(lang, 'comments.note')}</p>
+  <section class="comments" aria-label={t('comments.title')}>
+    <h2>{t('comments.title')}</h2>
+    <p class="muted comments-note">{t('comments.note')}</p>
     <div
       id="giscus"
       data-repo={COMMENTS.repo}
@@ -20,7 +19,6 @@ const enabled = Boolean(COMMENTS.repoId && COMMENTS.categoryId);
       data-category={COMMENTS.category}
       data-category-id={COMMENTS.categoryId}
       data-term={term}
-      data-lang={lang}
     ></div>
   </section>
 
@@ -52,7 +50,7 @@ const enabled = Boolean(COMMENTS.repoId && COMMENTS.categoryId);
       'data-emit-metadata': '0',
       'data-input-position': 'top',
       'data-theme': currentTheme(),
-      'data-lang': host.dataset.lang,
+      'data-lang': 'en',
       'data-loading': 'lazy',
     };
     for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);

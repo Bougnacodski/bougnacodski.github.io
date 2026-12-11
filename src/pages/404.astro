@@ -1,17 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ROUTES, t } from '../i18n';
+import { ROUTES, t } from '../strings';
 import { url } from '../utils';
 ---
-<Base lang="fr" title="404">
+<Base title="404">
   <div class="container narrow" style="text-align:center;padding:4rem 0">
     <div class="eyebrow">404</div>
-    <h1 class="page-title">{t('fr', '404.title')}</h1>
-    <p class="muted" lang="en">{t('en', '404.title')}</p>
-    <p>
-      <a href={url(ROUTES.home.fr)}>{t('fr', '404.back')}</a>
-      &nbsp;·&nbsp;
-      <a href={url(ROUTES.home.en)} lang="en">{t('en', '404.back')}</a>
-    </p>
+    <h1 class="page-title">{t('404.title')}</h1>
+    <p><a href={url(ROUTES.home)}>{t('404.back')}</a></p>
   </div>
 </Base>

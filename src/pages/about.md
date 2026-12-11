@@ -1,9 +1,7 @@
 ---
-layout: ../../layouts/Page.astro
+layout: ../layouts/Page.astro
 title: About
 description: Who I am and what this site is about.
-lang: en
-route: about
 ---
 
 <!-- Draft to rewrite in your own words. -->

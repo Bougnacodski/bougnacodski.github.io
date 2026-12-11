@@ -10,11 +10,19 @@ import rehypeKatex from 'rehype-katex';
 // - Nom de domaine personnel        → site: 'https://ton-domaine.fr'
 export default defineConfig({
   site: 'https://bougnacodski.github.io',
-  integrations: [
-    sitemap({
-      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR', en: 'en-GB' } },
-    }),
-  ],
+  integrations: [sitemap()],
+  // Anciennes adresses du site bilingue, redirigées vers les pages anglaises.
+  redirects: {
+    '/en': '/',
+    '/en/blog': '/blog/',
+    '/en/blog/welcome': '/blog/welcome/',
+    '/en/projects': '/projects/',
+    '/en/cv': '/cv/',
+    '/en/about': '/about/',
+    '/blog/bienvenue': '/blog/welcome/',
+    '/projets': '/projects/',
+    '/a-propos': '/about/',
+  },
   markdown: {
     // Processeur Markdown « unified » : nécessaire pour les formules (remark-math + KaTeX)
     processor: unified({

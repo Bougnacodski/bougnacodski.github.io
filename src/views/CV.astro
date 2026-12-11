@@ -4,11 +4,9 @@ import path from 'node:path';
 import Base from '../layouts/Base.astro';
 import { CV } from '../data/cv';
 import { SITE } from '../config';
-import { LOCALES, ROUTES, otherLang, t, type Lang } from '../i18n';
+import { ROUTES, t, LOCALE } from '../strings';
 import { url } from '../utils';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
 
 const parse = (ym: string) => {
   const [y, m] = ym.split('-').map(Number);
@@ -19,13 +17,13 @@ const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0'
 
 const fmtMonth = (ym: string) => {
   const { y, m } = parse(ym);
-  return new Date(y, m - 1, 1).toLocaleDateString(LOCALES[lang], { month: 'short', year: 'numeric' });
+  return new Date(y, m - 1, 1).toLocaleDateString(LOCALE, { month: 'short', year: 'numeric' });
 };
 // Durée en mois, bornes incluses (comme LinkedIn).
 const duration = (start: string, end = today) => {
   const a = parse(start), b = parse(end);
   const months = (b.y - a.y) * 12 + (b.m - a.m) + 1;
-  return t(lang, 'cv.duration')(Math.floor(months / 12), months % 12);
+  return t('cv.duration')(Math.floor(months / 12), months % 12);
 };
 // Cherche public/logos/<logo>.(svg|png|webp|jpg) au moment de la compilation.
 const LOGO_EXT = ['svg', 'png', 'webp', 'jpg', 'jpeg'];
@@ -38,33 +36,33 @@ const logoSrc = (id?: string) => {
 const initial = (company: string) => company.replace(/^Groupe\s+/i, '').charAt(0).toUpperCase();
 const github = SITE.links.find((l) => l.label === 'GitHub');
 ---
-<Base lang={lang} title={t(lang, 'cv.title')} description={t(lang, 'cv.description')} alt={ROUTES.cv[otherLang(lang)]}>
+<Base title={t('cv.title')} description={t('cv.description')}>
   <div class="container narrow cv">
     <header class="cv-header">
       <div>
         <h1 class="page-title">{SITE.author}</h1>
-        <p class="cv-headline">{CV.headline[lang]}</p>
+        <p class="cv-headline">{CV.headline}</p>
         {github && <p class="cv-contact muted print-only">{github.href.replace('https://', '')} · bougnacodski.github.io</p>}
       </div>
       <button class="cv-print" type="button" onclick="window.print()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
-        {t(lang, 'cv.print')}
+        {t('cv.print')}
       </button>
     </header>
 
     <section class="cv-section">
-      <h2>{t(lang, 'cv.about')}</h2>
+      <h2>{t('cv.about')}</h2>
       <div class="cv-about">
-        {CV.about[lang].map((p) => <p>{p}</p>)}
+        {CV.about.map((p) => <p>{p}</p>)}
       </div>
       <p class="cv-skills">
-        <span class="muted">{t(lang, 'cv.topSkills')}{lang === 'fr' ? ' :' : ':'}</span>{' '}
-        {CV.topSkills[lang].join(' · ')}
+        <span class="muted">{t('cv.topSkills')}{':'}</span>{' '}
+        {CV.topSkills.join(' · ')}
       </p>
     </section>
 
     <section class="cv-section">
-      <h2>{t(lang, 'cv.experience')}</h2>
+      <h2>{t('cv.experience')}</h2>
       <ol class="timeline">
         {CV.experience.map((job) => {
           const src = logoSrc(job.logo);
@@ -78,19 +76,19 @@ const github = SITE.links.find((l) => l.label === 'GitHub');
               <h3>{job.role}</h3>
               <p class="job-company">
                 {job.company}
-                <span class="muted"> · {job.contract[lang]}</span>
+                <span class="muted"> · {job.contract}</span>
               </p>
               <p class="job-meta muted">
                 <time datetime={job.start}>{fmtMonth(job.start)}</time>
                 {' – '}
-                {job.end ? <time datetime={job.end}>{fmtMonth(job.end)}</time> : t(lang, 'cv.present')}
+                {job.end ? <time datetime={job.end}>{fmtMonth(job.end)}</time> : t('cv.present')}
                 {' · '}{duration(job.start, job.end)}
-                {job.location && <> · {job.location[lang]}</>}
+                {job.location && <> · {job.location}</>}
               </p>
             </div>
-            <p class="job-summary">{job.summary[lang]}</p>
+            <p class="job-summary">{job.summary}</p>
             <ul class="job-highlights">
-              {job.highlights.map((h) => <li>{h[lang]}</li>)}
+              {job.highlights.map((h) => <li>{h}</li>)}
             </ul>
             </div>
           </li>

@@ -3,7 +3,7 @@ title: Welcome to this site
 description: Why I'm starting a personal site, and what a post looks like here.
 date: 2026-11-09
 tags: [meta, mathematics]
-translationKey: bienvenue
+commentsTerm: bienvenue
 ---
 
 This site is a space of my own, away from the platforms: I publish essays, notes and projects here. This post also doubles as a template, showing everything you can write in Markdown.

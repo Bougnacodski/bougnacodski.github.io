@@ -2,6 +2,6 @@
 import Tag from '../../views/Tag.astro';
 import { tagPaths } from '../../views/paths';
 
-export const getStaticPaths = () => tagPaths('fr');
+export const getStaticPaths = () => tagPaths();
 ---
-<Tag lang="fr" {...Astro.props} />
+<Tag {...Astro.props} />

@@ -1,49 +1,32 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { LOCALES, localize, type Lang } from './i18n';
+import { LOCALE } from './strings';
 
 type Post = CollectionEntry<'blog'>;
 
-// Les fichiers sont rangés par langue : src/content/blog/fr/x.md → langue « fr », adresse « x ».
-export function entryLang(entry: { id: string }): Lang {
-  return entry.id.split('/')[0] as Lang;
-}
-export function entrySlug(entry: { id: string }) {
-  return entry.id.split('/').slice(1).join('/');
-}
-// Clé qui relie un article à sa traduction : `translationKey` si présent, sinon le nom du fichier.
-export function translationKey(post: Post) {
-  return post.data.translationKey ?? entrySlug(post);
+// Identifiant du fil de commentaires : `commentsTerm` si présent, sinon le nom du fichier.
+export function commentsTerm(post: Post) {
+  return post.data.commentsTerm ?? post.id;
 }
 
-export async function getPosts(lang?: Lang) {
-  const posts = await getCollection(
-    'blog',
-    (p) => (import.meta.env.DEV || !p.data.draft) && (!lang || entryLang(p) === lang),
-  );
+export async function getPosts() {
+  const posts = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export async function getProjects(lang: Lang) {
-  const all = await getCollection('projets', (p) => entryLang(p) === lang);
+export async function getProjects() {
+  const all = await getCollection('projects');
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function findTranslation(post: Post) {
-  const key = translationKey(post);
-  const lang = entryLang(post);
-  const all = await getPosts();
-  return all.find((p) => entryLang(p) !== lang && translationKey(p) === key);
-}
-
 export function postPath(post: Post) {
-  return localize(entryLang(post), `/blog/${entrySlug(post)}/`);
+  return `/blog/${post.id}/`;
 }
-export function tagPath(lang: Lang, tag: string) {
-  return localize(lang, `/tags/${slugify(tag)}/`);
+export function tagPath(tag: string) {
+  return `/tags/${slugify(tag)}/`;
 }
 
-export function formatDate(d: Date, lang: Lang) {
-  return d.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric' });
+export function formatDate(d: Date) {
+  return d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 export function readingTime(body = '') {

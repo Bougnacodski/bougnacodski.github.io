@@ -1,9 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { t, type Lang } from '../i18n';
+import { t } from '../strings';
 
-interface Props { project: CollectionEntry<'projets'>; lang: Lang }
-const { project, lang } = Astro.props;
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
 const { data } = project;
 ---
 <article class="card">
@@ -15,7 +15,7 @@ const { data } = project;
     </ul>
   )}
   <div class="card-links">
-    {data.url && <a href={data.url}>{t(lang, 'project.view')}</a>}
-    {data.repo && <a href={data.repo}>{t(lang, 'project.code')}</a>}
+    {data.url && <a href={data.url}>{t('project.view')}</a>}
+    {data.repo && <a href={data.repo}>{t('project.code')}</a>}
   </div>
 </article>
