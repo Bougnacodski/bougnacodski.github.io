@@ -7,14 +7,12 @@ export const ROUTES = {
   blog: '/blog/',
   projects: '/projects/',
   cv: '/cv/',
-  about: '/about/',
 } as const;
 
 // All interface labels.
 export const UI = {
   'nav.blog': 'Writing',
   'nav.projects': 'Projects',
-  'nav.about': 'About',
   'nav.cv': 'CV',
   'cv.title': 'CV',
   'cv.description': "Mathieu Besson's professional experience.",

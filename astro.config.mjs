@@ -18,10 +18,11 @@ export default defineConfig({
     '/en/blog/welcome': '/blog/welcome/',
     '/en/projects': '/projects/',
     '/en/cv': '/cv/',
-    '/en/about': '/about/',
+    '/en/about': '/cv/',
     '/blog/bienvenue': '/blog/welcome/',
     '/projets': '/projects/',
-    '/a-propos': '/about/',
+    '/a-propos': '/cv/',
+    '/about': '/cv/',
   },
   markdown: {
     // Processeur Markdown « unified » : nécessaire pour les formules (remark-math + KaTeX)

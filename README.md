@@ -79,7 +79,6 @@ Un fichier par projet, dans `src/content/projects/` (voir les exemples), avec `t
 | Nom, présentation, liens | `src/config.ts` |
 | Libellés de l'interface (menus, boutons…) | `src/strings.ts` |
 | CV (profil, expériences) | `src/data/cv.ts` |
-| Page « À propos » | `src/pages/about.md` |
 | Mise en page des pages | `src/views/` |
 | Couleurs, polices, mise en page | `src/styles/global.css` (variables en haut du fichier) |
 | Adresse du site | `astro.config.mjs` |
