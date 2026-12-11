@@ -33,7 +33,6 @@ export const UI = {
     'cv.print': 'Télécharger en PDF',
     'cv.duration': (y: number, m: number) =>
       [y ? `${y} an${y > 1 ? 's' : ''}` : '', m ? `${m} mois` : ''].filter(Boolean).join(' '),
-    'home.eyebrow': 'Data · Apprentissage automatique · Mathématiques appliquées',
     'home.hello': 'Bonjour, je suis Mathieu.',
     'home.latest': 'Derniers articles',
     'home.allPosts': 'Tous les articles →',
@@ -80,7 +79,6 @@ export const UI = {
     'cv.print': 'Download as PDF',
     'cv.duration': (y: number, m: number) =>
       [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo${m > 1 ? 's' : ''}` : ''].filter(Boolean).join(' '),
-    'home.eyebrow': 'Data · Machine learning · Applied mathematics',
     'home.hello': "Hi, I'm Mathieu.",
     'home.latest': 'Latest writing',
     'home.allPosts': 'All posts →',

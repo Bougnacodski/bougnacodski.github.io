@@ -15,7 +15,6 @@ const links = SITE.links.map((l) => ({ ...l, href: l.rss ? localize(lang, l.href
 <Base lang={lang} alt={ROUTES.home[otherLang(lang)]}>
   <div class="container">
     <section class="hero">
-      <div class="eyebrow">{t(lang, 'home.eyebrow')}</div>
       <h1>{t(lang, 'home.hello')}</h1>
       <p>{SITE.intro[lang]}</p>
       <div class="links">
