@@ -166,6 +166,8 @@ So, pulling it all together, agent evaluation is hard because of five main reaso
 
 All ressources are pretty clear on one thing: there's no shortcut or secret sauce for evaluation. As good principles, the take aways are: start from real failures, check outcome and process separately, use code wherever it is enough and judges only where needed, and keep people involved in deciding what "good" means.
 
+All that being said and since evaluation is a non negotiable feature, deploying agentic solutions must be thought carefully because setting up the right system for evaluation comes at a cost in time and money that could swallow all the business value you intended to deliver.
+
 ---
 
 ## References
