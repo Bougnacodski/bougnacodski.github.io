@@ -1,5 +1,5 @@
 ---
-title: "Why Is Agent Evaluation Hard?"
+title: "Why Is Agent Evaluation so Hard?"
 description: "And why you should consider it before choosing an agentic solution to your problem."
 date: 2026-12-12
 tags: [AI, evaluation]
