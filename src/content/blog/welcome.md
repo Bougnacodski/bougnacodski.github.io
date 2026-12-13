@@ -1,59 +1,41 @@
 ---
 title: Welcome to this site
-description: Why I'm starting a personal site, and what a post looks like here.
+description: "Hello, there!"
 date: 2026-11-09
-tags: [meta, mathematics]
+tags: [meta]
 commentsTerm: bienvenue
 ---
 
-This site is a space of my own, away from the platforms: I publish essays, notes and projects here. This post also doubles as a template, showing everything you can write in Markdown.
+The 6 of November 2026, I turned 35. Every birthday since 5 or 6 years I ask myself what I’d like to accomplish until the next round. This time, it is clear I want to learn and teach - maybe some sort of early mid-life crisis.
 
-## Text
+Starting a blog feels like the best solution (for now) because writing posts will help me gain deep knowledge and hopefully benefit the people who will kindly read them.
 
-Write normally, with **strong emphasis**, *italics*, [links](https://github.com/) and `inline code`.
+I don’t want to be too long for this presentation but I still need to emphasis on 3 topics :
 
-> A quote is indented, with a coloured rule.
+- The origin of the pseudo of this blog
+- My usage of AI for writing
+- And what you will likely find on this website.
 
-A list:
+## Why Bougnacodski ?
 
-- first point;
-- second point, with a sub-idea;
-- third point.
+I have a math background in numerical analysis of partial differential equations and optimization. In this field, the bread and butter is the Cauchy-Schwarz inequality used to prove properties like continuity, stability and that −∇f is the direction with the strongest descent (this is the equality case of Cauchy-Schwarz). Long story short, this inequality in infinite dimension is credited to the russian mathematician Viktor Iakovlevitch **Bouniakovski**.
 
-## Equations
+I am also french, coming from Auvergne (in the middle of France) in a small village of 10 people, 2 meters of snow during the winter and way much more cows. During the XIX century, many people went from Auvergne to Paris to open café, drinking or retail coal establishments. They were called **"bougnat"**.
 
-Write LaTeX between `$...$` inline, for example $\nabla f(x^\star) = 0$, or between `$$...$$` for a centred equation:
+Last but not least, I’ve been around **code** for the past 15 years. As a developer, architect and team leader, code has always been a significant part of my life.
 
-$$
-\min_{u_0,\dots,u_{N-1}} \; \sum_{k=0}^{N-1} \left( x_k^\top Q\, x_k + u_k^\top R\, u_k \right) + x_N^\top P\, x_N
-\quad \text{s.t.} \quad x_{k+1} = A x_k + B u_k .
-$$
+I guess now the pseudo bougnacodski is more clear.
 
-The one-dimensional shallow water equations, in conservative form:
+## My writing process and my usage of AI
 
-$$
-\partial_t h + \partial_x (hu) = 0, \qquad
-\partial_t (hu) + \partial_x\!\left(hu^2 + \tfrac{g}{2} h^2\right) = -g\, h\, \partial_x z .
-$$
+I am a pen & paper guy so starting a blog, a numeric stuff, is a challenge. I’ve never felt comfortable writing on the key board because, instead of focusing on ideas, I’m focusing on the next letter I should type… I know this sounds crazy for someone working in Tech but trust me I tried, every year, testing every solution for taking notes numerically… But I always come back to my pen and my notebook.
 
-## Code
+Fortunately, AI comes out and I must say it was a relief for me ! I can now write down my ideas and arguments on paper and ask my favorit LLM to scan my note and put them down on an article or a presentation.
 
-```python
-import numpy as np
+So this is my commitment to you, dear gentle reader, that all the ideas written in this blog will be mine and that AI will be use to transfer those idea from the paper to post, correct some mistakes, look for references and sometimes translate from french to english (the day I’ll be lazy to write in plain english). For the rest, it will come from my (almost-) functional human brain.
 
-def flux(h, hu, g=9.81):
-    u = np.where(h > 1e-8, hu / h, 0.0)
-    return np.stack([hu, hu * u + 0.5 * g * h**2])
-```
+## What am I going to talk about ?
 
-## A table
+There is almost no limits but I’ll mostly talk about my professional interests, that is **analytics, products and AI safety**. From time to time, I may write about mathematics cause I enjoy solving small problems for fun.
 
-| Tool | Role |
-| --- | --- |
-| Astro | turns Markdown into pages |
-| GitHub Actions | builds the site on every push |
-| GitHub Pages | hosts the site |
-
----
-
-To write a new post, copy this file into `src/content/blog/en/`, change the header and write.
+If you are here, then thank you for your time and I hope you will enjoy this blog.
