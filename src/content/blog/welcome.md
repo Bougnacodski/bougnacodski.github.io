@@ -1,6 +1,6 @@
 ---
 title: "Hello, there!"
-description: Why I'm starting a personal site, and what a post looks like here.
+description: Why I'm starting a personal site.
 date: 2026-11-09
 tags: [meta]
 commentsTerm: bienvenue
