@@ -1,6 +1,6 @@
 ---
-title: Welcome to this site
-description: "Hello, there!"
+title: "Hello, there!"
+description: Why I'm starting a personal site, and what a post looks like here.
 date: 2026-11-09
 tags: [meta]
 commentsTerm: bienvenue
