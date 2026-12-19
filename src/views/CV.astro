@@ -39,6 +39,7 @@ const tabs = [
   { id: 'experience', label: t('cv.experience') },
   { id: 'education', label: t('cv.education') },
   { id: 'publications', label: t('cv.publications') },
+  { id: 'certifications', label: t('cv.certifications') },
 ];
 ---
 <Base title={t('cv.title')} description={t('cv.description')}>
@@ -154,6 +155,31 @@ const tabs = [
           ))}
         </ol>
       </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-certifications" aria-labelledby="tab-certifications">
+        <h2 class="print-only">{t('cv.certifications')}</h2>
+        <ol class="timeline">
+          {CV.certifications.map((cert) => {
+            const src = logoSrc(cert.logo);
+            return (
+            <li class="job">
+              <div class={`job-logo${src ? '' : ' monogram'}`} aria-hidden="true">
+                {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : initial(cert.issuer)}
+              </div>
+              <div class="job-body">
+                <div class="job-head">
+                  <h3>{cert.url ? <a href={cert.url}>{cert.name}</a> : cert.name}</h3>
+                  <p class="job-company">{cert.issuer}</p>
+                  <p class="job-meta muted"><time datetime={cert.date}>{fmtMonth(cert.date)}</time></p>
+                </div>
+                {cert.description && <p class="job-summary">{cert.description}</p>}
+                {cert.url && <p class="pub-link print-hide"><a href={cert.url}>{t('cv.credential')}</a></p>}
+              </div>
+            </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   </div>
 </Base>
@@ -230,6 +256,7 @@ const tabs = [
   .job-logo.monogram { background: var(--surface); color: var(--muted); font-family: var(--serif); font-size: 1.35rem; line-height: 1; }
   @media (max-width: 560px) { .job { --logo: 38px; column-gap: .9rem; } }
   .job h3 { font-size: 1.3rem; margin: 0; }
+  .job h3 a { color: inherit; }
   .job-company { margin: .15rem 0 0; font-weight: 500; }
   .job-meta { margin: .15rem 0 0; font-size: .88rem; font-variant-numeric: tabular-nums; }
   .job-summary { margin: .8rem 0 .5rem; }
