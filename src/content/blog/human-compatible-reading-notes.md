@@ -63,3 +63,38 @@ Starting question: are the machines' objectives the same as our objectives?
 2. As with nuclear physics, a breakthrough can come much sooner than expected.
 3. Even systems that are not very intelligent can have a massive impact.
 4. The real issue is not making machines more intelligent, but making sure their actions serve our objectives.
+
+## Chapter 2: Intelligence in Humans and Machines
+
+*Start of the chapter, notes in progress.*
+
+### The central idea
+
+The way AI defines success is flawed. Russell starts from what intelligence is in living beings to show where the standard model of AI comes from, and what its limits are.
+
+### Defining intelligence
+
+> "[...] an entity is intelligent to the extent that what it does is likely to achieve what it wants, given what it has perceived."
+
+- What matters is competence, not consciousness.
+- As for consciousness, nobody really knows what it is.
+
+### Intelligence and evolution
+
+- In humans, maximising rewards makes it more likely that one's genes are passed on.
+- Learning speeds up evolution: this is the Baldwin effect. Learning is an evolutionary shortcut.
+- This shortcut is accelerated even further by an organised civilisation, able to pass information on.
+
+### Rationality
+
+- Is being rational the same as maximising utility? (Bernoulli)
+- Utility has to be inferred from preferences.
+
+> "A rational agent acts so as to maximize expected utility."
+
+Open question: whose utility? A single human's? A family's? A tribe's?
+
+### References cited
+
+- Daniel Bernoulli, expected utility
+- The Baldwin effect (James Mark Baldwin)
