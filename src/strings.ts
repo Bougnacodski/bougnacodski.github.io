@@ -23,6 +23,8 @@ export const UI = {
   'cv.sections': 'CV sections',
   'cv.abstract': 'Abstract',
   'cv.read': 'Read the paper →',
+  'cv.certifications': 'Certifications',
+  'cv.credential': 'Show credential →',
   'cv.topSkills': 'Top skills',
   'cv.present': 'Present',
   'cv.print': 'Download as PDF',

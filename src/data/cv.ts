@@ -35,6 +35,15 @@ export interface Publication {
   abstract: string[];
 }
 
+export interface Certification {
+  name: string;
+  issuer: string;
+  logo?: string;
+  date: string; // AAAA-MM
+  url?: string;
+  description?: string;
+}
+
 export const CV = {
   headline: 'Data & AI Engineering Manager',
 
@@ -183,4 +192,16 @@ export const CV = {
       ],
     },
   ] as Publication[],
+
+  // Du plus récent au plus ancien.
+  certifications: [
+    {
+      name: 'Future of AI',
+      issuer: 'BlueDot Impact',
+      logo: 'bluedot',
+      date: '2026-12',
+      url: 'https://bluedot.org/certification?id=recYtzsNTYdsZzWVK',
+      description: 'Current AI systems, possible routes towards AGI, and their effects on society.',
+    },
+  ] as Certification[],
 };
