@@ -3,7 +3,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { SITE } from '../config';
 import { LOCALE } from '../strings';
-import { getPosts, postPath } from '../utils';
+import { getPosts, plainTitle, postPath } from '../utils';
 
 export async function feed(context: APIContext) {
   const posts = await getPosts();
@@ -13,7 +13,7 @@ export async function feed(context: APIContext) {
     description: SITE.description,
     site: context.site!,
     items: posts.map((post) => ({
-      title: post.data.title,
+      title: plainTitle(post.data.title),
       description: post.data.description,
       pubDate: post.data.date,
       link: `${base}${postPath(post)}`,

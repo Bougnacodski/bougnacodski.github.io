@@ -48,3 +48,13 @@ export function url(path: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return path.startsWith('http') ? path : `${base}${path}`;
 }
+
+// Titres d'articles : *texte* s'affiche en italique sur la page, et sans les astérisques ailleurs (onglet, RSS).
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function titleHtml(title: string) {
+  return escapeHtml(title).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+export function plainTitle(title: string) {
+  return title.replace(/\*([^*]+)\*/g, '$1');
+}

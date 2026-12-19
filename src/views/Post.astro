@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Comments from '../components/Comments.astro';
 import { ROUTES, t } from '../strings';
-import { formatDate, readingTime, tagPath, postPath, commentsTerm, url } from '../utils';
+import { formatDate, readingTime, tagPath, postPath, commentsTerm, url, titleHtml, plainTitle } from '../utils';
 
 type Post = CollectionEntry<'blog'>;
 interface Props { post: Post; newer?: Post; older?: Post }
@@ -12,11 +12,11 @@ const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const minutes = readingTime(post.body);
 ---
-<Base title={post.data.title} description={post.data.description} type="article">
+<Base title={plainTitle(post.data.title)} description={post.data.description} type="article">
   <article class="container narrow">
     <header class="post-header">
       <a class="eyebrow" href={url(ROUTES.blog)} style="text-decoration:none">{t('post.back')}</a>
-      <h1>{post.data.title}</h1>
+      <h1 set:html={titleHtml(post.data.title)} />
       <p class="lede">{post.data.description}</p>
       <div class="meta">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
@@ -49,10 +49,10 @@ const minutes = readingTime(post.body);
 
     <nav class="post-footer" aria-label={t('post.neighbours')}>
       <div>
-        {older && <a href={url(postPath(older))}><span>{t('post.prev')}</span>{older.data.title}</a>}
+        {older && <a href={url(postPath(older))}><span>{t('post.prev')}</span><Fragment set:html={titleHtml(older.data.title)} /></a>}
       </div>
       <div class="next">
-        {newer && <a href={url(postPath(newer))}><span>{t('post.next')}</span>{newer.data.title}</a>}
+        {newer && <a href={url(postPath(newer))}><span>{t('post.next')}</span><Fragment set:html={titleHtml(newer.data.title)} /></a>}
       </div>
     </nav>
   </article>

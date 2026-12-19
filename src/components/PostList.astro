@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postPath, url } from '../utils';
+import { formatDate, postPath, url, titleHtml } from '../utils';
 
 interface Props { posts: CollectionEntry<'blog'>[] }
 const { posts } = Astro.props;
@@ -11,7 +11,7 @@ const { posts } = Astro.props;
       <a href={url(postPath(post))}>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         <div>
-          <h3>{post.data.title}</h3>
+          <h3 set:html={titleHtml(post.data.title)} />
           <p>{post.data.description}</p>
         </div>
       </a>
