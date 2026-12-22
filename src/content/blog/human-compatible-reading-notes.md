@@ -2,6 +2,7 @@
 title: "Human Compatible - Lecture notes - *In progress*"
 description: "My chapter-by-chapter notes on Stuart Russell's Human Compatible."
 date: 2026-12-19
+updated: 2026-12-22
 tags: [AI safety, reading notes]
 ---
 
@@ -66,7 +67,7 @@ Starting question: are the machines' objectives the same as our objectives?
 
 ## Chapter 2: Intelligence in Humans and Machines
 
-*Start of the chapter, notes in progress.*
+*Notes in progress.*
 
 ### The central idea
 
@@ -94,7 +95,29 @@ The way AI defines success is flawed. Russell starts from what intelligence is i
 
 Open question: whose utility? A single human's? A family's? A tribe's?
 
+### Several agents: game theory
+
+- Utility works for an agent acting alone. With more actors, game theory comes into play.
+- Game theory extends the notion of rationality to multiple agents.
+- The most important notion is no longer maximum utility, but the Nash equilibrium.
+- This can make cooperation the best strategy, but sometimes the "players" choose mutual destruction.
+
+### Computers
+
+- Universality: Turing, 1936.
+- Algorithms must be implemented as programs, in a programming language.
+- The limit of computers is not hardware, it is software: running a poorly designed algorithm on a faster machine doesn't help, it just gives you the wrong answer faster.
+- There are physical limits on hardware, but this doesn't mean there are limits on creating AI.
+
+### Connecting the dots
+
+*My own associations, when an idea in the book reminds me of another one. These are not Russell's ideas.*
+
+- Software rather than hardware as the limit: this reminds me of today's discussions about the harness in AI.
+
 ### References cited
 
 - Daniel Bernoulli, expected utility
 - The Baldwin effect (James Mark Baldwin)
+- John Nash, the Nash equilibrium
+- Alan Turing, universality of computers (1936)
