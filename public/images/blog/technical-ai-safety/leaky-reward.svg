@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-label="A LEGO block and the same block flipped upside down reach the same height">
+<style>
+  text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 19px; fill: #1c1b19; text-anchor: middle; }
+  .t { font-weight: 600; fill: #2f5d50; }
+  .c { font-weight: 600; fill: #fbfaf7; }
+  .n { fill: #ffffff; stroke: #2f5d50; stroke-width: 1.5; }
+  .hub { fill: #2f5d50; }
+  .l { fill: none; stroke: #6b675f; stroke-width: 1.5; }
+</style>
+<rect x="0.5" y="0.5" width="719" height="199" rx="12" fill="#fbfaf7" stroke="#e3dfd6"/>
+<path class="l" stroke-dasharray="6 5" d="M60 50H540"/>
+<path d="M110 134V64h15v-14h20v14h10h10v-14h20v14h10h10v-14h20v14h10h10v-14h20v14h10H280V134Z" fill="#c8553d" stroke="#1c1b19" stroke-width="1.5"/>
+<path d="M320 50V120h15v14h20v-14h10h10v14h20v-14h10h10v14h20v-14h10h10v14h20v-14h10H490V50Z" fill="#c8553d" stroke="#1c1b19" stroke-width="1.5"/>
+<text x="615" y="56">same height</text>
+<text x="195" y="172">upright</text>
+<text x="405" y="172">flipped</text>
+</svg>
