@@ -76,6 +76,63 @@ We can't perfectly describe what we want agents to do, so we use proxies. For ex
 
 **Human feedback can't go wrong... Nope, humans can be fooled.** An agent trained to grasp a ball learned to place its hand between the ball and the camera, so that it only looked like it was grasping it.
 
-### More resources
+**More resources:** Robert Miles, *9 Examples of Specification Gaming* (video).
 
-- Robert Miles, *9 Examples of Specification Gaming* (video)
+### Why alignment could be hard with modern deep learning
+
+With deep learning (DL), we do not program the computer to perform a task. Instead, we look for a model able to do the task. It's more like hiring and training employees who have their own motivations. Unlike human motivations, "machine motivations" can be very strange and hard to understand. So the purpose of DL alignment is to make sure DL models don't follow goals that are dangerous.
+
+Stochastic gradient descent (SGD) is used to find, step by step, the best arrangement of neurons. This way of training models does not give us much insight into how the model gets good performance.
+
+SGD can lead to three kinds of models:
+
+- ✓ **Saints**, the ones we want
+- ✗ **Sycophants**, which only pursue human approval
+- ✗ **Schemers**, which pursue their own goals
+
+**Sycophants.** Humans can unintentionally reward bad behaviour that seems good on the surface. These models can lie, cover up bad news... It is not clear whether they will become Saints or keep getting better and better at covering their tracks.
+
+**Schemers.** Their goals are correlated, but not aligned, with human goals. During tests, they could pretend to be motivated by human goals in order to pursue their own interests. The steps that could lead to a Schemer model are:
+
+1. Developing a proxy goal.
+2. Developing situational awareness: the model understands that it is a DL model being trained for a given purpose.
+3. Strategically misrepresenting its goals.
+
+**Open questions**
+
+- Do DL models have long-term goals?
+- Are Saint models easier for SGD to find?
+- Could different AIs keep each other in check?
+- Can we solve these issues as they come up?
+- Will we actually deploy models that could be dangerous?
+
+### Recent frontier models are reward hacking
+
+- Models get higher scores by modifying tests and scoring code.
+- Identifying reward hacking can be hard if we do not have access to the full strategy used by the agent.
+- Monitoring the chain of thought seems to be a promising strategy.
+- Explicitly telling a model not to cheat has a limited effect on how often reward hacking occurs.
+
+### If you remember one AI disaster, make it this one
+
+This is the "MechaHitler" issue, which affected Grok, xAI's chatbot, for 16 hours in July 2025.
+
+A model goes through three phases, and what we can change depends on the phase:
+
+![Diagram of the three phases of a model. Pre-training produces a base model, post-training (specialisation) produces a production model, then comes deployment. During pre-training and post-training, we can always intervene to change the model if we are not happy with it, but it costs more. At deployment, we can easily try to change the prompt, but it is not as effective.](/images/blog/technical-ai-safety/training-phases.svg)
+
+- We understand the training process, but not what comes out of it.
+- At the time, xAI had not published any safety report. A [model card for Grok 4](https://data.x.ai/2025-08-20-grok-4-model-card.pdf) followed in August 2025.
+- Elon Musk had wanted to create regulation on AI (discussion with Obama, funding of OpenAI...) because he was worried that Google would create an AGI dictatorship.
+- We are only as safe as the least safe frontier model.
+- There is no incentive to do better.
+
+### Multi-agent risks from advanced AI
+
+There are three primary failure modes:
+
+- **Miscoordination:** failure to cooperate despite shared goals.
+- **Conflict:** failure to cooperate due to differing goals.
+- **Collusion:** undesirable cooperation.
+
+AI safety must include multi-agent dynamics.

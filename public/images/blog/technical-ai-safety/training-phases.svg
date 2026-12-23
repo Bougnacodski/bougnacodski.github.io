@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" role="img" aria-label="The three phases of a model: pre-training, post-training and deployment, and what we can change at each">
+<style>
+  text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 19px; fill: #1c1b19; text-anchor: middle; }
+  .t { font-weight: 600; fill: #2f5d50; }
+  .c { font-weight: 600; fill: #fbfaf7; }
+  .n { fill: #ffffff; stroke: #2f5d50; stroke-width: 1.5; }
+  .hub { fill: #2f5d50; }
+  .l { fill: none; stroke: #6b675f; stroke-width: 1.5; }
+</style>
+<rect x="0.5" y="0.5" width="719" height="469" rx="12" fill="#fbfaf7" stroke="#e3dfd6"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b675f"/></marker></defs>
+<rect class="n" x="45" y="34" width="270" height="52" rx="26"/>
+<text class="t" x="180" y="66.5">1. Pre-training</text>
+<rect class="n" x="45" y="183" width="270" height="78" rx="30"/>
+<text class="t" x="180" y="215.5">2. Post-training</text>
+<text x="180" y="241.5">(specialisation)</text>
+<rect class="n" x="45" y="371" width="270" height="52" rx="26"/>
+<text class="t" x="180" y="403.5">3. Deployment</text>
+<path class="l" d="M180 86V182" marker-end="url(#a)"/>
+<rect x="95" y="115" width="170" height="28" fill="#fbfaf7"/>
+<text x="180" y="136">base model</text>
+<path class="l" d="M180 261V370" marker-end="url(#a)"/>
+<rect x="95" y="296.5" width="170" height="28" fill="#fbfaf7"/>
+<text x="180" y="317.5">production model</text>
+<path class="l" d="M335 34H350V261H335M350 147H368"/>
+<path class="l" d="M368 397H317" marker-end="url(#a)"/>
+<text x="380" y="108" style="text-anchor:start">We can always intervene</text>
+<text x="380" y="134" style="text-anchor:start">to change the model if we</text>
+<text x="380" y="160" style="text-anchor:start">are not happy with it,</text>
+<text x="380" y="186" style="text-anchor:start">but it costs more</text>
+<text x="380" y="371" style="text-anchor:start">We can easily try to</text>
+<text x="380" y="397" style="text-anchor:start">change the prompt, but</text>
+<text x="380" y="423" style="text-anchor:start">it is not as effective</text>
+</svg>
