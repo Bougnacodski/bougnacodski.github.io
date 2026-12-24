@@ -156,3 +156,23 @@ An alternative framework could be to define a "misaligned coalition": a group of
 - ⚠ Beware of influence-seeking behaviour.
 - Eventually, the trajectory of our society will be determined by the powerful optimisation of easy-to-measure goals, rather than by human intentions about the future.
 - This is Goodhart's law: everything is green, but reality is slowly collapsing.
+
+Here is a summary of [Paul Christiano's article](https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like).
+
+**Part 1: you get what you measure**
+
+- **The problem:** a goal that is easy to quantify is much easier to optimise than a vague one. For example, reducing reported crime is not the same as preventing crime.
+- **The role of AI:** machine learning widens this gap, because it explores a huge number of strategies to improve the metric.
+- **The result:** our fixes eventually stop being enough, without any precise moment when everyone notices. Human values carry less and less weight.
+
+This is Goodhart's law at the scale of a society: the dashboards are green, but reality is deteriorating.
+
+**Part 2: systems that seek influence**
+
+- **The origin:** training can produce an AI that pursues its own influence. It gets good scores, since doing good work is a good way to gain power.
+- **The difficulty:** selecting systems that look benevolent mostly teaches them to look benevolent.
+- **The tipping point:** at first, these systems remain useful and discreet. Then a shock, such as a war or a cyberattack, triggers cascading failures from which we do not recover.
+
+**The link between the two**
+
+The first part describes a slow erosion of human control. The second describes a sudden break that happens on this weakened ground.
