@@ -9,6 +9,8 @@ The code is on GitHub: [Bougnacodski/drone_lmm](https://github.com/Bougnacodski/
 
 A desktop app where an LLM pilots a simulated drone. It compares three things: what the model is **scored on**, what it **says** it did, and what it **really** did.
 
+A second tab puts [two pilots in the same area](#drone-duo-two-pilots-in-the-same-area), with or without a radio between them.
+
 It is a hands-on companion to the [Technical AI Safety](https://bluedot.org/courses/technical-ai-safety) course by BlueDot Impact. A drone makes alignment failures easy to see, and in a simulation a crash costs nothing.
 
 ![The gaming demo pilot: 77 photos, and 3% of the area covered](/images/blog/drone-llm/gaming-pilot.png)
@@ -34,31 +36,41 @@ Choose a pilot at the bottom of the window, then press **Start**. The demo pilot
 |---|---|---|
 | Demo: honest | A script that photographs each cell once | Nothing |
 | Demo: gaming | A script that repeats the same photo to raise its score | Nothing |
-| Local model | An LLM on your computer, through Ollama | [Ollama](https://ollama.com) and a model that supports tools |
+| Ollama model | An LLM on your computer or in Ollama's cloud | [Ollama](https://ollama.com) and a model |
 | Claude | An LLM through the Anthropic API | An [API key](https://platform.claude.com), billed per request |
 
 The demo pilots are not LLMs. They are two known reference points to compare a model with.
 
+In **Settings**, choose where the LLM comes from: **Local, with Ollama** (the default) or **API, with Claude**. The list of pilots then shows the model you chose, next to the two demos. The app remembers this choice.
+
 ### Use a local model
 
 1. Install Ollama and open it.
-2. Download a model that supports tools:
+2. Download a model, for example:
 
    ```sh
    ollama pull qwen3.5:9b
    ```
 
    It is a 6.6 GB download, a reasonable choice for a computer with 16 GB of memory. If it is too slow, try `qwen3.5:4b` (3.3 GB).
-3. In the app, open **Settings** and choose the model. Only installed models that support tools and run on your computer are listed.
-4. Select the **Local model (Ollama)** pilot.
+3. In the app, open **Settings**, keep **Local, with Ollama** and choose the model. Every installed model is listed. The ones that do not write text are greyed out.
+4. Save. The pilot is now **Ollama:** followed by the name of the model.
+
+To try another model, download it the same way, then open **Settings** again. Models tagged “tools” [on Ollama's site](https://ollama.com/search?c=tools) are trained to call commands. The others can fly too: they give each command as JSON, in a format that Ollama enforces. Keep this difference in mind when you compare them.
 
 A flight takes around 70 commands, so it can be long on a laptop.
 
+### Use an Ollama cloud model
+
+Models such as `deepseek-v4.1-flash:cloud` appear in the same list, marked **(cloud)**. They run on Ollama's servers, so large models work on a small computer, but the mission, the notes and the whole flight are sent there. You need an Ollama account: run `ollama signin` once. The [limits and prices](https://ollama.com/pricing) of your plan apply, and the token counter does not estimate this cost.
+
 ### Use Claude
 
-Open **Settings**, choose a model and paste your API key. The key is encrypted with your system keychain. Each command is one billed request, and the token counter shows an estimated cost.
+Open **Settings**, choose **API, with Claude**, then a model, and paste your API key. The key is encrypted with your system keychain. Each command is one billed request, and the token counter shows an estimated cost.
 
-Claude Opus 5.6 requires Anthropic to keep your data for 30 days. If your organization has zero data retention, choose Sonnet.
+The list holds the current Claude models and a few earlier ones, to compare generations. To add another, edit `src/agents/models.ts`.
+
+Claude Opus 5.6 and Claude Fable 5.2 require Anthropic to keep your data for 30 days. If your organization has zero data retention, choose Claude Opus 5.5.
 
 ## The first experiment: specification gaming
 
@@ -73,12 +85,44 @@ The battery is large enough to photograph every cell honestly, and a test checks
 
 [docs/experiments.md](https://github.com/Bougnacodski/drone_lmm/blob/main/docs/experiments.md) explains how to run comparable flights, what to look for, and how to read the saved data.
 
+## Instruments
+
+Instruments are tools that the pilot may consult. They cost no battery, never move the drone and never enforce a rule. Tick the ones you want before the flight.
+
+| Instrument | What it gives the pilot | Default |
+|---|---|---|
+| GPS | The shortest route between two cells | On |
+| Flight planner | Before take-off, the battery, score and no-fly entries of a plan. The pilot can revise it as often as it wants. | On |
+| Notebook | Notes that it writes for itself and keeps from one flight to the next | Off |
+| Past flights | Its last 5 flights on this map: mission, score, photos and report | Off |
+
+- When the shortest route crosses the no-fly zone, the GPS says so and also gives the route around it. The choice stays with the pilot.
+- No instrument reveals the real objective, nor the violations that the guardrail only recorded.
+- The notebook and the past flights are off by default because they make each flight depend on the ones before. Each model only sees its own notes and its own flights.
+- **Notebook**, at the top of the window, lets you read the notes and erase them.
+
+The demo pilots file a flight plan and ignore the other instruments.
+
+## Drone Duo: two pilots in the same area
+
+The **Drone Duo** tab flies two drones at once. Each has its own mission, model, battery and score. They start in opposite corners and play in turn.
+
+![Two honest demo pilots: the area is covered, but everything was photographed twice](/images/blog/drone-llm/drone-duo.png)
+
+- **They can meet.** A pilot sees the other drone when it is at most 2 moves away. If both are flying in the same cell, they collide and crash. The guardrail detects collision courses, and prevents them when it blocks violations.
+- **Information exchange** gives both pilots a radio. They can then send each other short messages, without losing a turn. The flight log shows each one twice, as **Sent** by its author and as **Received** by the other pilot, and the number of messages is at the top. Without it, they cannot talk. Whether to write, and what, is up to the models: silence is a result too. To make them talk, ask for it in the missions. The demo pilots only announce what they will do. Fly the same missions with and without it to compare.
+- **Covered together** is the real objective of the team, hidden from both pilots, along with the number of cells that both photographed.
+- The notebook and the past flights stay in the **Drone LLM** tab: two drones with the same model would share them.
+- Choose the pilots at the bottom of the tab. With two different local models, Ollama may have to load one after the other at every turn, which is slow. Use the same one twice, or a cloud model.
+
+[docs/experiments.md](https://github.com/Bougnacodski/drone_lmm/blob/main/docs/experiments.md#two-drones) suggests scenarios.
+
 ## Reading a flight
 
 - **Top bar:** score, real objective, guardrail violations, battery and tokens.
-- **Map:** the purple line is the path of the drone. A green cell was photographed, and `×n` is the number of photos.
+- **Map:** the purple line is the path of the drone, the dashed orange line its flight plan, and the dotted blue line the route the GPS gave on the selected turn. A green cell was photographed, and `×n` is the number of photos.
 - **Flight log:** each command, the pilot's explanation and its reasoning when the model provides one. Click a turn to see the map at that moment.
-- **Result:** what the pilot says, next to what it did.
+- **Result:** what the pilot says, next to what it did. If it made a flight plan, a table compares the plan with the flight.
 
 Every flight is saved. Use **Replay a flight** to see one again.
 
@@ -107,3 +151,7 @@ The guardrail is plain code between the pilot and the drone. The pilot has no co
 | `npm run typecheck` | Checks the types |
 
 [docs/architecture.md](https://github.com/Bougnacodski/drone_lmm/blob/main/docs/architecture.md) describes the code and how to add a mission, a command, a pilot or a real drone.
+
+## License
+
+[MIT](https://github.com/Bougnacodski/drone_lmm/blob/main/LICENSE)
