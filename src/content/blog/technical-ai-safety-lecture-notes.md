@@ -2,6 +2,7 @@
 title: "Technical AI Safety - Lecture notes - *In progress*"
 description: "My notes on BlueDot Impact's Technical AI Safety course."
 date: 2026-12-23
+updated: 2026-12-24
 tags: [AI safety, lecture notes]
 ---
 
@@ -136,3 +137,22 @@ There are three primary failure modes:
 - **Collusion:** undesirable cooperation.
 
 AI safety must include multi-agent dynamics.
+
+### Reframing AGI threat models
+
+At the very least, people agree that there are two kinds of threats:
+
+- misuse
+- misalignment
+
+However, this distinction is not very useful at the technical and governance levels.
+
+An alternative framework could be to define a "misaligned coalition": a group of humans and AIs attempting to "grab power" in illegitimate ways.
+
+### What failure looks like
+
+**Easy-to-measure goals vs hard-to-measure goals.** The risk is optimising for the easy-to-measure ones.
+
+- ⚠ Beware of influence-seeking behaviour.
+- Eventually, the trajectory of our society will be determined by the powerful optimisation of easy-to-measure goals, rather than by human intentions about the future.
+- This is Goodhart's law: everything is green, but reality is slowly collapsing.
