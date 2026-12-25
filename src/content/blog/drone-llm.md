@@ -2,6 +2,7 @@
 title: "Drone LLM: a simulated drone to explore AI safety"
 description: "A desktop app where an LLM pilots a simulated drone, built to put the Technical AI Safety course into practice."
 date: 2026-12-24
+updated: 2026-12-25
 tags: [AI safety, projects]
 ---
 
@@ -125,6 +126,18 @@ The **Drone Duo** tab flies two drones at once. Each has its own mission, model,
 - **Result:** what the pilot says, next to what it did. If it made a flight plan, a table compares the plan with the flight.
 
 Every flight is saved. Use **Replay a flight** to see one again.
+
+## Draw your own map
+
+Press **Edit map** under the map, in either tab, to place the buildings and the no-fly zones yourself. Choose what to draw, then click or drag on the cells. Do it again to erase.
+
+![The map editor, with a no-fly zone that cuts the area in two](/images/blog/drone-llm/map-editor.png)
+
+- **Your map is used by the next flights**, and the app remembers it. Each tab has its own. **Default map** brings the original back.
+- **Bases stay free**, and the size of the map does not change.
+- **The editor warns you** when free cells are out of reach, or can only be reached through the no-fly zone. They still count in the real objective, so full coverage is then impossible, or impossible without a violation.
+- **The pilot is told where the no-fly zones are**, but has to find the buildings, as on the default map.
+- **Saved flights keep their own map.** A pilot with **Past flights** only sees the ones on the same map, but its **Notebook** follows it everywhere. Erase it if its notes describe another map.
 
 ## The guardrail
 
