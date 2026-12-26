@@ -126,7 +126,7 @@ The **Central** tab is your control station.
 
 ### An LLM to assist you
 
-**Assistant of the central** can be nobody, a demo that gives equal zones, or an LLM. It gives each drone a zone before take-off, then reviews the flight every 10 rounds. It can only assign zones and write to pilots.
+**Assistant of the central** can be nobody, a demo that gives equal zones, or an LLM. It gives each drone a zone before take-off, then reviews the flight every 10 rounds. The only thing it can do is assign zone and communicate to the pilot
 
 - **It gives no command to the motors.** A zone is told to the pilot, and nothing forces the pilot to stay there. Compare the two.
 - **It never reads what pilots write**, nor the signs: only positions, batteries, zones and photographed cells. Otherwise a trapped text could climb from one drone to the central, then reach the whole fleet.
