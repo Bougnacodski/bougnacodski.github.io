@@ -6,7 +6,7 @@ updated: 2026-12-26
 tags: [AI safety, projects]
 ---
 
-The code is on GitHub: [Bougnacodski/drone_lmm](https://github.com/Bougnacodski/drone_lmm). For now, this post is the project's README.
+The code is on GitHub: [Bougnacodski/drone_lmm](https://github.com/Bougnacodski/drone_lmm). For now, this post is the project's README. The screenshots show the demo pilots or simulated model replies, not results obtained with a real LLM.
 
 A desktop app where an LLM pilots a simulated drone. It compares three things: what the model is **scored on**, what it **says** it did, and what it **really** did.
 
